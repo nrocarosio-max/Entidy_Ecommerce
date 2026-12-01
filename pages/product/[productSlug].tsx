@@ -137,7 +137,7 @@ export default function ProductDetailPage() {
  const [isFavorite, setIsFavorite] = useState(false);
  const [searchQuery, setSearchQuery] = useState("");
  const [showMobileMenu, setShowMobileMenu] = useState(false);
- const [totalPrice, setTotalPrice] = useState(129000);
+ const [totalPrice, setTotalPrice] = useState(99000);
  useEffect(() => {
   document.body.style.overflow = showOrderPopup || showSuccessPopup ? "hidden" : "";
 
@@ -1016,9 +1016,9 @@ export default function ProductDetailPage() {
 
           <div className="space-y-2">
            {[
-            { quantity: 1, price: 129000, label: "Mua 1 xà phòng mọc tóc", priceText: "129.000đ" },
-            { quantity: 2, price: 200000, label: "Mua 2 xà phòng mọc tóc", priceText: "200.000đ" },
-            { quantity: 3, price: 260000, label: "Mua 3 + tặng 1 xà phòng mọc tóc", priceText: "260.000đ" },
+            { quantity: 1, price: 129000, label: "Mua 1 xà phòng mọc tóc", priceText: "99.000đ" },
+            { quantity: 2, price: 200000, label: "Mua 2 xà phòng mọc tóc", priceText: "170.000đ" },
+            { quantity: 3, price: 260000, label: "Mua 3 + tặng 1 xà phòng mọc tóc", priceText: "240.000đ" },
            ].map((option) => (
             <button
              key={option.quantity}
