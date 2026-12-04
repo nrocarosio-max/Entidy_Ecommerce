@@ -99,8 +99,8 @@ export const productData: ProductDetail[] = [
 
   videos: [],
 
-  price: 99000,
-  originalPrice: 247500,
+  price: 50000,
+  originalPrice: 85000,
 
   shortDescription:
    "Đai định hình khuôn mặt là phụ kiện chăm sóc sắc đẹp dành cho cả nam và nữ, giúp nâng đỡ vùng da mặt, hỗ trợ hạn chế tình trạng da chảy xệ và tạo cảm giác khuôn mặt thon gọn, săn chắc hơn.",
@@ -213,8 +213,8 @@ export const productData: ProductDetail[] = [
   videos: ["/image/soap/sg-11110106-6vkta-mv4nikz463npcd.16000031793796409.mp4"],
 
   // Cập nhật giá bán thực tế
-  price: 99000,
-  originalPrice: 149000,
+  price: 50000,
+  originalPrice: 85000,
 
   shortDescription:
    "Xà phòng gội thảo dược GREENSEVEN Cỏ Usma Tân Cương 120g, kết hợp 29 loại thảo mộc tự nhiên. Sản phẩm dạng bánh tiện lợi, hỗ trợ làm sạch tóc và da đầu, chăm sóc tóc và kiểm soát dầu.",
