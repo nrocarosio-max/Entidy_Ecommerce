@@ -99,8 +99,8 @@ export const productData: ProductDetail[] = [
 
   videos: [],
 
-  price: 50000,
-  originalPrice: 85000,
+  price: 89000,
+  originalPrice: 149000,
 
   shortDescription:
    "Đai định hình khuôn mặt là phụ kiện chăm sóc sắc đẹp dành cho cả nam và nữ, giúp nâng đỡ vùng da mặt, hỗ trợ hạn chế tình trạng da chảy xệ và tạo cảm giác khuôn mặt thon gọn, săn chắc hơn.",
