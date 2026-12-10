@@ -503,7 +503,7 @@ export default function ProductDetailPage() {
         )}
 
         <div className="border-l border-gray-200 pl-4 text-gray-600">
-         <span className="font-medium text-[#333]">-</span> Đã bán
+         <span className="font-medium text-[#333]">-</span> Hơn 20.000 sản phẩm đã bán
         </div>
        </div>
 
