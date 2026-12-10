@@ -334,9 +334,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     if (isHairSoap) {
      const comboPrices: Record<number, number> = {
-      1: 50000,
-      2: 69000,
-      3: 99000,
+      1: 89000,
+      2: 150000,
+      3: 200000,
      };
 
      const comboPrice = comboPrices[quantity];
