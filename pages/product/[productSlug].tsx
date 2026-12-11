@@ -955,7 +955,7 @@ export default function ProductDetailPage() {
            {[
             { quantity: 1, price: 89000, label: "1 bánh phòng mọc tóc", priceText: product.price },
             { quantity: 2, price: 149000, label: "2 bánh xà phòng mọc tóc", priceText: product.price * 2 - 29000 },
-            { quantity: 3, price: 199000, label: "3 bánh xà phòng mọc tóc", priceText: product.price * 2 - 68000 },
+            { quantity: 3, price: 199000, label: "3 bánh xà phòng mọc tóc", priceText: product.price * 3 - 68000 },
            ].map((option) => (
             <button
              key={option.quantity}
