@@ -632,11 +632,11 @@ export default function ProductDetailPage() {
 
        <div className="grid grid-cols-2 gap-[10px]">
         <div className="relative aspect-square overflow-hidden rounded-[17px]">
-         <Image src="/images/hair-benefit-1.jpg" alt="Ngăn rụng tóc" fill sizes="50vw" className="object-cover" />
+         <Image src="/reviews/webp-ANIM (4).webp" alt="Ngăn rụng tóc" fill sizes="50vw" className="object-cover" />
         </div>
 
         <div className="relative aspect-square overflow-hidden rounded-[17px]">
-         <Image src="/images/hair-benefit-2.jpg" alt="Phục hồi nang tóc" fill sizes="50vw" className="object-cover" />
+         <Image src="/reviews/webp-ANIM (5).webp" alt="Phục hồi nang tóc" fill sizes="50vw" className="object-cover" />
         </div>
        </div>
       </div>
@@ -653,11 +653,11 @@ export default function ProductDetailPage() {
 
        <div className="grid grid-cols-2 gap-[10px]">
         <div className="relative aspect-square overflow-hidden rounded-[17px]">
-         <Image src="/images/hair-benefit-3.jpg" alt="Tóc hói" fill sizes="50vw" className="object-cover" />
+         <Image src="/reviews/webp-ANIM (6).webp" alt="Tóc hói" fill sizes="50vw" className="object-cover" />
         </div>
 
         <div className="relative aspect-square overflow-hidden rounded-[17px]">
-         <Image src="/images/hair-benefit-4.jpg" alt="Tóc mọc trở lại" fill sizes="50vw" className="object-cover" />
+         <Image src="/reviews/webp-ANIM (7).webp" alt="Tóc mọc trở lại" fill sizes="50vw" className="object-cover" />
         </div>
        </div>
       </div>
@@ -674,11 +674,11 @@ export default function ProductDetailPage() {
 
        <div className="grid grid-cols-2 gap-[10px]">
         <div className="relative aspect-square overflow-hidden rounded-[17px]">
-         <Image src="/images/hair-benefit-3.jpg" alt="Tóc hói" fill sizes="50vw" className="object-cover" />
+         <Image src="/reviews/webp-ANIM (8).webp" alt="Tóc hói" fill sizes="50vw" className="object-cover" />
         </div>
 
         <div className="relative aspect-square overflow-hidden rounded-[17px]">
-         <Image src="/images/hair-benefit-4.jpg" alt="Tóc mọc trở lại" fill sizes="50vw" className="object-cover" />
+         <Image src="/reviews/webp-ANIM (9).webp" alt="Tóc mọc trở lại" fill sizes="50vw" className="object-cover" />
         </div>
        </div>
       </div>
@@ -695,11 +695,11 @@ export default function ProductDetailPage() {
 
        <div className="grid grid-cols-2 gap-[10px]">
         <div className="relative aspect-square overflow-hidden rounded-[17px]">
-         <Image src="/images/hair-benefit-3.jpg" alt="Tóc hói" fill sizes="50vw" className="object-cover" />
+         <Image src="/reviews/webp-ANIM (10).webp" alt="Tóc hói" fill sizes="50vw" className="object-cover" />
         </div>
 
         <div className="relative aspect-square overflow-hidden rounded-[17px]">
-         <Image src="/images/hair-benefit-4.jpg" alt="Tóc mọc trở lại" fill sizes="50vw" className="object-cover" />
+         <Image src="/reviews/webp-ANIM (11).webp" alt="Tóc mọc trở lại" fill sizes="50vw" className="object-cover" />
         </div>
        </div>
       </div>
@@ -794,6 +794,10 @@ export default function ProductDetailPage() {
        <p className="border-2 border-dashed border-[#a18d7b] px-4 py-1.5 text-center text-[14px] text-[#51483f]">Sau 1 liệu trình, hói đã biến mất</p>
       </div>
      </div>
+    </section>
+
+    <section>
+     <img className="w-full" src="/reviews/pn556g.webp" alt=""></img>
     </section>
     {/* ORDER FORM POPUP */}
 
