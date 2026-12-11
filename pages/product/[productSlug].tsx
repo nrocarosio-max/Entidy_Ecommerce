@@ -27,78 +27,31 @@ import {
  FiHome,
  FiChevronDown,
 } from "react-icons/fi";
-
+import { provinces } from "~/data/provices";
 import { productData, type ProductDetail } from "~/data/products";
+import { FaStar, FaStarHalfAlt } from "react-icons/fa";
+import Image from "next/image";
 
-const ORANGE = "#EE4D2D";
+const StarRating = ({ rating = 5 }: { rating?: number }) => {
+ return (
+  <div className="flex items-center gap-[2px] text-[#FFB800]">
+   {Array.from({ length: 5 }).map((_, index) => {
+    if (rating >= index + 1) {
+     return <FaStar key={index} size={19} />;
+    }
 
-const provinces = [
- ["201", "Hà Nội"],
- ["202", "Hồ Chí Minh"],
- ["224", "Hải Phòng"],
- ["220", "Cần Thơ"],
- ["203", "Đà Nẵng"],
- ["217", "An Giang"],
- ["206", "Bà Rịa - Vũng Tàu"],
- ["248", "Bắc Giang"],
- ["245", "Bắc Kạn"],
- ["253", "Bạc Liêu"],
- ["249", "Bắc Ninh"],
- ["213", "Bến Tre"],
- ["262", "Bình Định"],
- ["205", "Bình Dương"],
- ["239", "Bình Phước"],
- ["258", "Bình Thuận"],
- ["252", "Cà Mau"],
- ["246", "Cao Bằng"],
- ["210", "Đắk Lắk"],
- ["241", "Đắk Nông"],
- ["265", "Điện Biên"],
- ["204", "Đồng Nai"],
- ["216", "Đồng Tháp"],
- ["207", "Gia Lai"],
- ["227", "Hà Giang"],
- ["232", "Hà Nam"],
- ["236", "Hà Tĩnh"],
- ["225", "Hải Dương"],
- ["250", "Hậu Giang"],
- ["267", "Hòa Bình"],
- ["268", "Hưng Yên"],
- ["208", "Khánh Hòa"],
- ["219", "Kiên Giang"],
- ["259", "Kon Tum"],
- ["264", "Lai Châu"],
- ["209", "Lâm Đồng"],
- ["247", "Lạng Sơn"],
- ["269", "Lào Cai"],
- ["211", "Long An"],
- ["231", "Nam Định"],
- ["235", "Nghệ An"],
- ["233", "Ninh Bình"],
- ["261", "Ninh Thuận"],
- ["229", "Phú Thọ"],
- ["260", "Phú Yên"],
- ["237", "Quảng Bình"],
- ["243", "Quảng Nam"],
- ["242", "Quảng Ngãi"],
- ["230", "Quảng Ninh"],
- ["238", "Quảng Trị"],
- ["218", "Sóc Trăng"],
- ["266", "Sơn La"],
- ["240", "Tây Ninh"],
- ["226", "Thái Bình"],
- ["244", "Thái Nguyên"],
- ["234", "Thanh Hóa"],
- ["223", "Thừa Thiên - Huế"],
- ["212", "Tiền Giang"],
- ["214", "Trà Vinh"],
- ["228", "Tuyên Quang"],
- ["215", "Vĩnh Long"],
- ["221", "Vĩnh Phúc"],
- ["263", "Yên Bái"],
-];
+    if (rating > index) {
+     return <FaStarHalfAlt key={index} size={19} />;
+    }
+
+    return <FaStar key={index} size={19} className="text-gray-300" />;
+   })}
+  </div>
+ );
+};
 
 export default function ProductDetailPage() {
+ console.log(productData);
  const router = useRouter();
  const { productSlug } = router.query;
 
@@ -112,6 +65,8 @@ export default function ProductDetailPage() {
  // Lấy danh sách video sản phẩm
  const videos = product?.videos ?? [];
 
+ // Lấy danh sách reviews
+ const reviews = product?.reviews ?? [];
  const [selectedMedia, setSelectedMedia] = useState<{
   type: "image" | "video";
   index: number;
@@ -334,8 +289,7 @@ export default function ProductDetailPage() {
   <>
    <main className="mx-auto max-w-[1200px] px-3 md:px-4">
     {/* PRODUCT DETAIL */}
-
-    <section id="product-detail" className="bg-white p-3 shadow-sm sm:p-5 lg:p-7">
+    <section id="product-detail" className="bg-white p-0 shadow-sm sm:p-5 lg:p-7">
      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[450px_minmax(0,1fr)] lg:gap-8">
       {/* PRODUCT GALLERY */}
 
@@ -440,32 +394,6 @@ export default function ProductDetailPage() {
          </>
         )}
        </div>
-
-       {/* SHARE / FAVORITE */}
-
-       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4">
-        <div className="flex items-center gap-3 text-sm">
-         <span>Chia sẻ:</span>
-
-         <button
-          type="button"
-          onClick={() => {
-           if (navigator.clipboard) {
-            navigator.clipboard.writeText(window.location.href);
-           }
-          }}
-          className="text-[#EE4D2D]"
-          aria-label="Chia sẻ sản phẩm">
-          <FiShare2 size={20} />
-         </button>
-        </div>
-
-        <button type="button" onClick={() => setIsFavorite(!isFavorite)} className="flex items-center gap-2 border-l border-gray-200 pl-4 text-sm">
-         <FiHeart size={20} className={isFavorite ? "fill-[#EE4D2D] text-[#EE4D2D]" : "text-gray-500"} />
-
-         <span>{isFavorite ? "Đã yêu thích" : "Yêu thích sản phẩm"}</span>
-        </button>
-       </div>
       </div>
 
       {/* PRODUCT INFORMATION */}
@@ -483,27 +411,17 @@ export default function ProductDetailPage() {
 
        {/* RATING */}
 
-       <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
-        {product.rating !== undefined && (
-         <div className="flex items-center gap-2">
-          <span className="border-b border-[#EE4D2D] pb-1 text-[#EE4D2D]">{product.rating.toFixed(1)}</span>
-
-          <div className="flex gap-0.5 text-[#EE4D2D]">
-           {Array.from({ length: 5 }).map((_, index) => (
-            <FiStar key={index} size={13} fill={index < Math.round(product.rating!) ? "currentColor" : "none"} />
-           ))}
-          </div>
-         </div>
-        )}
-
-        {product.reviewCount !== undefined && (
-         <button type="button" onClick={() => scrollToSection("reviews")} className="border-l border-gray-200 pl-4 text-gray-600">
-          <span className="border-b border-gray-500 font-medium text-[#333]">{product.reviewCount}</span> Đánh giá
-         </button>
-        )}
-
-        <div className="border-l border-gray-200 pl-4 text-gray-600">
-         <span className="font-medium text-[#333]">-</span> Hơn 20.000 sản phẩm đã bán
+       <div className="mt-4 flex items-center gap-2 text-sm">
+        <div className="flex items-center gap-[2px]">
+         <FaStar color="#FBC21E" />
+         4.9/5 <span className="text-xs text-[#0FC3C1]">(40.3k)</span>
+        </div>
+        <span>|</span>
+        <div className="flex items-center gap-[2px] text-xs">
+         Đã bán <span className="font-bold">82.7k</span>
+        </div>
+        <div className="flex items-center gap-[2px] text-xs">
+         <FiTruck /> Miễn phí vận chuyển
         </div>
        </div>
 
@@ -553,36 +471,6 @@ export default function ProductDetailPage() {
         </div>
        </div>
 
-       {/* QUANTITY */}
-
-       <div className="mt-7 flex flex-wrap items-center gap-5">
-        <span className="w-[90px] shrink-0 text-sm text-gray-500">Số lượng</span>
-
-        <div className="flex h-8 items-center border border-gray-300">
-         <button
-          type="button"
-          onClick={() => handleQuantity("decrease")}
-          disabled={quantity <= 1}
-          className="flex h-full w-8 items-center justify-center text-gray-500 hover:bg-gray-100 disabled:opacity-30"
-          aria-label="Giảm số lượng">
-          <FiMinus size={13} />
-         </button>
-
-         <span className="flex h-full min-w-12 items-center justify-center border-x border-gray-300 px-3 text-sm">{quantity}</span>
-
-         <button
-          type="button"
-          onClick={() => handleQuantity("increase")}
-          disabled={quantity >= 99}
-          className="flex h-full w-8 items-center justify-center text-gray-500 hover:bg-gray-100 disabled:opacity-30"
-          aria-label="Tăng số lượng">
-          <FiPlus size={13} />
-         </button>
-        </div>
-
-        <span className="text-xs text-gray-400">Tối đa 99 sản phẩm</span>
-       </div>
-
        {/* PURCHASE BUTTONS */}
 
        <div className="mt-8 flex flex-wrap gap-3">
@@ -610,254 +498,303 @@ export default function ProductDetailPage() {
      </div>
     </section>
 
-    {/* SHOP INFORMATION */}
+    {/* ================= CUSTOMER REVIEWS ================= */}
+    <section className="mt-12 w-full bg-white">
+     {/* Review heading */}
+     <div className="flex items-center justify-between gap-2">
+      <h2 className="text-[17px] md:text-[19px] font-bold text-[#222]">Đánh giá của khách hàng (46.3k)</h2>
 
-    <section className="mt-4 bg-white p-5 shadow-sm">
-     <div className="flex flex-wrap items-center justify-between gap-5">
-      <div className="flex min-w-0 items-center gap-4">
-       <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#EE4D2D] bg-[#FFF5F1]">
-        <img className="h-[68px] " src="/ngocmoc.webp" alt="NGỌC MỘC" />
-       </div>
-
-       <div className="min-w-0">
-        <h3 className="font-medium text-[#333]">Ngọc Mộc</h3>
-
-        <p className="mt-1 text-xs text-gray-400">Đang hoạt động</p>
-
-        <div className="mt-2 flex items-center gap-2">
-         <span className="h-2 w-2 rounded-full bg-green-500" />
-         <span className="text-xs text-gray-500">Sẵn sàng hỗ trợ khách hàng</span>
-        </div>
-       </div>
-      </div>
-
-      <div className="flex flex-wrap gap-2">
-       <Link
-        href="https://www.facebook.com/ngocmoc.hair/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex h-9 items-center gap-2 border border-[#EE4D2D] bg-[#FFF5F1] px-4 text-xs text-[#EE4D2D]">
-        <FiMessageCircle />
-        Chat ngay
-       </Link>
-
-       <button type="button" onClick={scrollToOrder} className="flex h-9 items-center gap-2 border border-gray-200 px-4 text-xs text-gray-600">
-        Xem sản phẩm
-       </button>
-      </div>
+      <button type="button" className="whitespace-nowrap text-[14px] md:text-[16px] text-[#333] hover:text-[#EE4D2D]">
+       Xem thêm &gt;
+      </button>
      </div>
 
-     <div className="mt-5 grid grid-cols-2 gap-4 border-t border-gray-100 pt-5 text-xs sm:grid-cols-4">
-      <div>
-       <p className="text-gray-400">Sản phẩm</p>
-       <p className="mt-1 font-medium">Chất lượng</p>
-      </div>
+     {/* Overall rating */}
+     <div className="mt-2 flex items-center gap-2">
+      <span className="text-[18px] font-bold text-[#222]">4.9</span>
 
-      <div>
-       <p className="text-gray-400">Dịch vụ</p>
-       <p className="mt-1 font-medium">Tận tâm</p>
-      </div>
+      <span className="text-[16px] text-[#555]">/5</span>
 
-      <div>
-       <p className="text-gray-400">Giao hàng</p>
-       <p className="mt-1 font-medium">Toàn quốc</p>
-      </div>
-
-      <div>
-       <p className="text-gray-400">Hỗ trợ</p>
-       <p className="mt-1 font-medium">Khách hàng</p>
-      </div>
-     </div>
-    </section>
-
-    {/* PRODUCT DESCRIPTION TABS */}
-
-    <section className="mt-4 bg-white shadow-sm">
-     <div className="border-b border-gray-100 px-5 py-5">
-      <h2 className="text-base font-medium uppercase text-[#333]">Chi tiết sản phẩm</h2>
+      <StarRating rating={4.5} />
      </div>
 
-     <div className="sticky top-0 z-20 flex gap-7 overflow-x-auto border-b border-gray-100 bg-white px-5 text-sm [&::-webkit-scrollbar]:hidden">
-      {availableTabs.map((tab) => (
-       <button
-        key={tab.id}
-        type="button"
-        onClick={() => scrollToSection(tab.id)}
-        className={`relative shrink-0 py-4 transition ${activeTab === tab.id ? "font-medium text-[#EE4D2D]" : "text-gray-600 hover:text-[#EE4D2D]"}`}>
-        {tab.label}
+     {/* Customer review */}
+     {reviews.map((customer, index) => (
+      <div className="mt-5">
+       {/* Avatar and customer name */}
+       <div className="flex items-center gap-3">
+        <img src={customer.avatar} alt="Khách hàng NgocHa34" className="h-[55px] w-[55px] rounded-full object-cover" />
 
-        {activeTab === tab.id && <span className="absolute bottom-0 left-0 h-[2px] w-full bg-[#EE4D2D]" />}
-       </button>
-      ))}
-     </div>
-
-     {/* DESCRIPTION */}
-
-     <div id="description" className="scroll-mt-20 p-5 sm:p-7">
-      <h3 className="mb-5 text-base font-medium uppercase text-[#333]">Mô tả sản phẩm</h3>
-
-      {product.description && <p className="whitespace-pre-line text-sm leading-7 text-gray-700">{product.description}</p>}
-
-      {product.benefits && product.benefits.length > 0 && (
-       <div className="mt-8">
-        <h3 className="mb-4 font-medium">Công dụng nổi bật</h3>
-
-        <div className="space-y-3">
-         {product.benefits.map((benefit, index) => (
-          <div key={index} className="flex items-start gap-3 text-sm text-gray-600">
-           <FiCheck className="mt-1 shrink-0 text-[#EE4D2D]" />
-           <p className="leading-7">{benefit}</p>
-          </div>
-         ))}
-        </div>
-       </div>
-      )}
-
-      {product.features && product.features.length > 0 && (
-       <div className="mt-8">
-        <h3 className="mb-4 font-medium">Đặc điểm nổi bật</h3>
-
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-         {product.features.map((feature, index) => (
-          <div key={index} className="flex items-center gap-3 bg-[#f8f8f8] p-3 text-sm text-gray-600">
-           <FiCheck className="shrink-0 text-[#EE4D2D]" />
-           {feature}
-          </div>
-         ))}
-        </div>
-       </div>
-      )}
-
-      {product.ingredients && product.ingredients.length > 0 && (
-       <div className="mt-8">
-        <h3 className="mb-4 font-medium">Thành phần</h3>
-
-        <div className="flex flex-wrap gap-2">
-         {product.ingredients.map((ingredient, index) => (
-          <span key={index} className="bg-[#f5f5f5] px-3 py-2 text-sm text-gray-600">
-           {ingredient}
-          </span>
-         ))}
-        </div>
-       </div>
-      )}
-     </div>
-
-     {/* USAGE */}
-
-     {product.usageSteps && product.usageSteps.length > 0 && (
-      <div id="usage" className="scroll-mt-20 border-t border-gray-100 p-5 sm:p-7">
-       <h3 className="mb-6 text-base font-medium uppercase">Hướng dẫn sử dụng</h3>
-
-       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {product.usageSteps.map((step, index) => (
-         <div key={index}>
-          {step.image && (
-           <div className="mb-4 aspect-[4/3] overflow-hidden bg-gray-50">
-            <img src={step.image} alt={step.title} loading="lazy" className="h-full w-full object-cover" />
-           </div>
-          )}
-
-          <div className="flex items-center gap-2">
-           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FFF1EC] text-xs font-medium text-[#EE4D2D]">{index + 1}</span>
-
-           <h4 className="text-sm font-medium">{step.title}</h4>
-          </div>
-
-          <p className="mt-3 text-sm leading-7 text-gray-500">{step.description}</p>
-         </div>
-        ))}
-       </div>
-      </div>
-     )}
-
-     {/* SPECIFICATIONS */}
-
-     {product.specifications && product.specifications.length > 0 && (
-      <div id="specifications" className="scroll-mt-20 border-t border-gray-100 p-5 sm:p-7">
-       <h3 className="mb-5 text-base font-medium uppercase">Thông tin chi tiết</h3>
-
-       <div className="max-w-3xl">
-        {product.specifications.map((item, index) => (
-         <div key={index} className={`grid grid-cols-2 gap-4 px-4 py-4 text-sm ${index % 2 === 0 ? "bg-[#f8f8f8]" : "bg-white"}`}>
-          <span className="text-gray-500">{item.label}</span>
-
-          <span className="font-medium text-gray-800">{item.value}</span>
-         </div>
-        ))}
-
-        {product.origin && (
-         <div className="grid grid-cols-2 gap-4 px-4 py-4 text-sm">
-          <span className="text-gray-500">Xuất xứ</span>
-
-          <span className="font-medium">{product.origin}</span>
-         </div>
-        )}
-       </div>
-      </div>
-     )}
-
-     {/* REVIEWS */}
-
-     {product.reviews && product.reviews.length > 0 && (
-      <div id="reviews" className="scroll-mt-20 border-t border-gray-100 p-5 sm:p-7">
-       <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
         <div>
-         <h3 className="text-base font-medium uppercase">Đánh giá sản phẩm</h3>
+         <p className="text-[16px] font-medium text-[#222]">{customer.name}</p>
 
-         <p className="mt-2 text-sm text-gray-500">Đánh giá và phản hồi từ khách hàng</p>
-        </div>
-
-        {product.rating !== undefined && (
-         <div className="text-right">
-          <div className="text-3xl font-medium text-[#EE4D2D]">{product.rating.toFixed(1)}/5</div>
-
-          <div className="mt-1 flex justify-end gap-1 text-[#EE4D2D]">
-           {Array.from({ length: 5 }).map((_, index) => (
-            <FiStar key={index} fill={index < Math.round(product.rating!) ? "currentColor" : "none"} />
-           ))}
-          </div>
+         <div className="mt-1">
+          <StarRating rating={5} />
          </div>
-        )}
+        </div>
        </div>
 
-       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {product.reviews.map((review, index) => (
-         <div key={index} className="border border-gray-100 p-4">
-          <div className="flex items-center gap-3">
-           {review.avatar ? (
-            <img src={review.avatar} alt={review.name} className="h-10 w-10 rounded-full object-cover" loading="lazy" />
-           ) : (
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF1EC] text-sm text-[#EE4D2D]">
-             {review.name.charAt(0).toUpperCase()}
-            </div>
-           )}
+       {/* Review content */}
+       <p className="mt-3 text-[16px] md:text-[18px] leading-[1.55] text-[#222]">
+        Mình bị mất ngủ nên dạo rụng tóc ngày càng nhiều, dùng thử nhiều loại dầu gội nhưng không hiệu quả. Được bạn giới thiệu xà phòng gội này, mình kiên trì
+        dùng 2 tuần thì thấy tóc giảm rụng rõ rệt, da đầu không còn ngứa, tóc con bắt đầu mọc lại. Rất mừng vì tìm được sản phẩm thiên nhiên lành tính, không
+        hoá chất.
+       </p>
 
-           <div>
-            <p className="text-sm font-medium">{review.name}</p>
-
-            {review.date && <p className="mt-1 text-xs text-gray-400">{review.date}</p>}
-           </div>
+       {/* Review images - horizontal scroll */}
+       <div className="mt-3 -mx-1">
+        <div className="flex gap-3 overflow-x-auto px-1 pb-3 snap-x snap-mandatory">
+         {customer.image?.map((image, index) => (
+          <div key={index} className="h-[250px] w-[210px] min-w-[210px] md:h-[300px] md:w-[230px] md:min-w-[230px] overflow-hidden snap-start">
+           <img src={image} alt={`Ảnh đánh giá sản phẩm ${index + 1}`} className="h-full w-full object-cover" />
           </div>
-
-          <div className="mt-4 flex gap-1 text-[#EE4D2D]">
-           {Array.from({ length: 5 }).map((_, starIndex) => (
-            <FiStar key={starIndex} size={13} fill={starIndex < review.rating ? "currentColor" : "none"} />
-           ))}
-          </div>
-
-          <p className="mt-3 text-sm leading-7 text-gray-600">{review.content}</p>
-
-          {review.image && <img src={review.image} alt={`Ảnh đánh giá của ${review.name}`} loading="lazy" className="mt-4 h-24 w-24 object-cover" />}
-         </div>
-        ))}
+         ))}
+        </div>
        </div>
       </div>
-     )}
+     ))}
+    </section>
+    <section className="mt-8 grid grid-cols-1 md:grid-cols-3">
+     <img className="w-full" src="/reviews/jpeg (3).webp" alt="" />
+     <img className="w-full" src="/reviews/png (1).webp" alt="" />
+
+     <img className="w-full" src="/reviews/png.webp" alt="" />
+    </section>
+    <section className="w-full bg-[#f1f0e9] py-5 px-2">
+     <div className="mx-auto max-w-[600px]">
+      {/* Heading */}
+      <h2 className="mb-5 text-center text-[23px] font-extrabold uppercase leading-[1.45] text-red-600 sm:text-[28px]">
+       HÃY SỬ DỤNG NGAY
+       <br />
+       XÀ PHÒNG GỘI ĐẦU MỌC TÓC
+      </h2>
+
+      {/* Image Grid */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+       <div className="relative aspect-[3/4.7] overflow-hidden rounded-[20px] bg-gray-200">
+        {/* Image */}
+        <img src="/reviews/webp-ANIM.webp" alt="Kích thích mọc tóc" sizes="(max-width: 600px) 50vw, 300px" className="object-cover" />
+
+        {/* Label */}
+        <div className="absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#a5a000] px-4 py-2 text-center text-[13px] font-semibold text-white shadow-md sm:text-sm">
+         Kích thích mọc tóc
+        </div>
+       </div>
+       <div className="relative aspect-[3/4.7] overflow-hidden rounded-[20px] bg-gray-200">
+        {/* Image */}
+        <img src="/reviews/webp-ANIM (1).webp" alt="Kích thích mọc tóc" sizes="(max-width: 600px) 50vw, 300px" className="object-cover" />
+
+        {/* Label */}
+        <div className="absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#a5a000] px-4 py-2 text-center text-[13px] font-semibold text-white shadow-md sm:text-sm">
+         Dùng thay dầu gội đầu
+        </div>
+       </div>
+       <div className="relative aspect-[3/4.7] overflow-hidden rounded-[20px] bg-gray-200">
+        {/* Image */}
+        <img src="/reviews/webp-ANIM (2).webp" alt="Kích thích mọc tóc" sizes="(max-width: 600px) 50vw, 300px" className="object-cover" />
+
+        {/* Label */}
+        <div className="absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#a5a000] px-4 py-2 text-center text-[13px] font-semibold text-white shadow-md sm:text-sm">
+         Tóc mọc đều dày
+        </div>
+       </div>
+       <div className="relative aspect-[3/4.7] overflow-hidden rounded-[20px] bg-gray-200">
+        {/* Image */}
+        <img src="/reviews/webp-ANIM (3).webp" alt="Kích thích mọc tóc" sizes="(max-width: 600px) 50vw, 300px" className="object-cover" />
+
+        {/* Label */}
+        <div className="absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#a5a000] px-4 py-2 text-center text-[13px] font-semibold text-white shadow-md sm:text-sm">
+         Tóc chắc khỏe
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section className="mt-8 grid grid-cols-1 md:grid-cols-2">
+     <img className="w-full" src="/reviews/png (5).webp" alt="" />
+     <img className="w-full" src="/reviews/png (2).webp" alt="" />
+
+     <img className="w-full" src="/reviews/png (4).webp" alt="" />
+     <img className="w-full" src="/reviews/png (3).webp" alt="" />
     </section>
 
-    {/* ORDER FORM */}
+    <section className="w-full bg-white px-[6px] py-2">
+     <div className="mx-auto flex grid grid-cols-1 md:grid-cols-4 gap-[18px]">
+      {/* BENEFIT 1 */}
+      <div className="rounded-[5px] border border-[#54b9a9] bg-white px-[15px] py-[13px]">
+       <h3 className="mb-[9px] font-serif text-[16px] font-bold italic leading-[1.4] text-[#218c43] underline underline-offset-2">
+        1. Ngăn rụng tóc, phục hồi nang tóc
+       </h3>
 
+       <p className="mb-[12px] font-serif text-[15px] italic leading-[1.55] text-[#222222]">
+        Với chiết xuất đậm đặc từ các thảo dược thiên nhiên cung cấp dưỡng chất cho da đầu, phục hồi các nang tóc khỏe, chặn đứng tình trạng rụng tóc
+       </p>
+
+       <div className="grid grid-cols-2 gap-[10px]">
+        <div className="relative aspect-square overflow-hidden rounded-[17px]">
+         <Image src="/images/hair-benefit-1.jpg" alt="Ngăn rụng tóc" fill sizes="50vw" className="object-cover" />
+        </div>
+
+        <div className="relative aspect-square overflow-hidden rounded-[17px]">
+         <Image src="/images/hair-benefit-2.jpg" alt="Phục hồi nang tóc" fill sizes="50vw" className="object-cover" />
+        </div>
+       </div>
+      </div>
+
+      {/* BENEFIT 3 */}
+      <div className="rounded-[5px] border border-[#54b9a9] bg-white px-[15px] py-[13px]">
+       <h3 className="mb-[9px] font-serif text-[16px] font-bold italic leading-[1.4] text-[#218c43] underline underline-offset-2">
+        2. Hói di truyền lâu năm cũng mọc tua tủa
+       </h3>
+
+       <p className="mb-[12px] font-serif text-[15px] italic leading-[1.55] text-[#222222]">
+        Dưỡng chất thẩm thấu, kích thích tuần hoàn máu, phục hồi nang tóc hư tổn, giúp tóc mọc nhanh, dày và khỏe
+       </p>
+
+       <div className="grid grid-cols-2 gap-[10px]">
+        <div className="relative aspect-square overflow-hidden rounded-[17px]">
+         <Image src="/images/hair-benefit-3.jpg" alt="Tóc hói" fill sizes="50vw" className="object-cover" />
+        </div>
+
+        <div className="relative aspect-square overflow-hidden rounded-[17px]">
+         <Image src="/images/hair-benefit-4.jpg" alt="Tóc mọc trở lại" fill sizes="50vw" className="object-cover" />
+        </div>
+       </div>
+      </div>
+
+      {/* BENEFIT 2 */}
+      <div className="rounded-[5px] border border-[#54b9a9] bg-white px-[15px] py-[13px]">
+       <h3 className="mb-[9px] font-serif text-[16px] font-bold italic leading-[1.4] text-[#218c43] underline underline-offset-2">
+        3. HÓI CHỮ M không còn là nỗi lo
+       </h3>
+
+       <p className="mb-[12px] font-serif text-[15px] italic leading-[1.55] text-[#222222]">
+        Hà Thủ Ô Đỏ giúp kích chân tóc sản sinh protein nuôi dưỡng và phát triển mô sừng tạo nên sợi tóc non, lấp đầy hói chữ M
+       </p>
+
+       <div className="grid grid-cols-2 gap-[10px]">
+        <div className="relative aspect-square overflow-hidden rounded-[17px]">
+         <Image src="/images/hair-benefit-3.jpg" alt="Tóc hói" fill sizes="50vw" className="object-cover" />
+        </div>
+
+        <div className="relative aspect-square overflow-hidden rounded-[17px]">
+         <Image src="/images/hair-benefit-4.jpg" alt="Tóc mọc trở lại" fill sizes="50vw" className="object-cover" />
+        </div>
+       </div>
+      </div>
+
+      {/* BENEFIT 4 */}
+      <div className="rounded-[5px] border border-[#54b9a9] bg-white px-[15px] py-[13px]">
+       <h3 className="mb-[9px] font-serif text-[16px] font-bold italic leading-[1.4] text-[#218c43] underline underline-offset-2">
+        4. Nuôi dưỡng tóc chắc khỏe, ngăn gãy rụng
+       </h3>
+
+       <p className="mb-[12px] font-serif text-[15px] italic leading-[1.55] text-[#222222]">
+        Chiết xuất cỏ Usman, Nhân sâm và Dầu Jojoba giúp nuôi dưỡng sợi tóc chắc khỏe, cứng cáp, không bị rụng khi ngưng sử dụng sản phẩm.
+       </p>
+
+       <div className="grid grid-cols-2 gap-[10px]">
+        <div className="relative aspect-square overflow-hidden rounded-[17px]">
+         <Image src="/images/hair-benefit-3.jpg" alt="Tóc hói" fill sizes="50vw" className="object-cover" />
+        </div>
+
+        <div className="relative aspect-square overflow-hidden rounded-[17px]">
+         <Image src="/images/hair-benefit-4.jpg" alt="Tóc mọc trở lại" fill sizes="50vw" className="object-cover" />
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+
+    <section className="w-full bg-[#f8faf6] px-3 py-6">
+     <div className="mx-auto max-w-[420px] border border-[#dce8d8] bg-white p-3 sm:p-5">
+      <h2 className="mb-5 text-center text-[17px] font-extrabold uppercase leading-snug tracking-tight text-[#35452b] sm:text-[19px]">
+       Hiệu quả sử dụng nhìn thấy rõ rệt
+      </h2>
+
+      <div className="grid grid-cols-2 gap-2.5">
+       {/* Before 1 */}
+       <div className="relative aspect-[1.15/1] overflow-hidden bg-[#f0f0ed]">
+        <Image src="/images/before-1.jpg" alt="Trước khi sử dụng" fill sizes="50vw" className="object-cover" />
+        <span className="absolute bottom-0 left-0 bg-[#ef4444] px-2 py-1 text-xs font-bold text-white">TRƯỚC</span>
+       </div>
+
+       {/* After 1 */}
+       <div className="relative aspect-[1.15/1] overflow-hidden bg-[#f0f0ed]">
+        <Image src="/images/after-1.jpg" alt="Sau khi sử dụng" fill sizes="50vw" className="object-cover" />
+        <span className="absolute bottom-0 left-0 bg-[#10b981] px-2 py-1 text-xs font-bold text-white">SAU</span>
+       </div>
+
+       {/* Before 2 */}
+       <div className="relative aspect-[1.15/1] overflow-hidden bg-[#f0f0ed]">
+        <Image src="/images/before-2.jpg" alt="Trước khi sử dụng" fill sizes="50vw" className="object-cover" />
+        <span className="absolute bottom-0 left-0 bg-[#ef4444] px-2 py-1 text-xs font-bold text-white">TRƯỚC</span>
+       </div>
+
+       {/* After 2 */}
+       <div className="relative aspect-[1.15/1] overflow-hidden bg-[#f0f0ed]">
+        <Image src="/images/after-2.jpg" alt="Sau khi sử dụng" fill sizes="50vw" className="object-cover" />
+        <span className="absolute bottom-0 left-0 bg-[#10b981] px-2 py-1 text-xs font-bold text-white">SAU</span>
+       </div>
+      </div>
+     </div>
+    </section>
+
+    <section className="w-full bg-[#f5f4f3] px-3 py-6">
+     <div className="mx-auto max-w-[420px]">
+      {/* Title */}
+      <h2 className="mb-6 text-center text-[22px] font-extrabold italic uppercase leading-tight text-[#d71920] sm:text-[25px]">
+       Hiệu quả vượt trội của
+       <br />
+       xà phòng mọc tóc
+      </h2>
+
+      {/* Result 1 */}
+      <div className="grid grid-cols-2 gap-3">
+       <div className="relative aspect-square overflow-hidden shadow-sm">
+        <Image src="/images/hair-before-1.jpg" alt="Tóc trước khi sử dụng" fill sizes="50vw" className="object-cover" />
+       </div>
+
+       <div className="relative aspect-square overflow-hidden shadow-sm">
+        <Image src="/images/hair-after-1.jpg" alt="Tóc sau khi sử dụng" fill sizes="50vw" className="object-cover" />
+       </div>
+      </div>
+
+      <div className="my-3 flex justify-center">
+       <p className="border-2 border-dashed border-[#a18d7b] px-4 py-1.5 text-center text-[14px] text-[#51483f]">Sau 1 tuần tóc ngưng gãy rụng</p>
+      </div>
+
+      {/* Result 2 */}
+      <div className="grid grid-cols-2 gap-3">
+       <div className="relative aspect-square overflow-hidden shadow-sm">
+        <Image src="/images/hair-before-2.jpg" alt="Tóc trước khi sử dụng" fill sizes="50vw" className="object-cover" />
+       </div>
+
+       <div className="relative aspect-square overflow-hidden shadow-sm">
+        <Image src="/images/hair-after-2.jpg" alt="Tóc sau khi sử dụng" fill sizes="50vw" className="object-cover" />
+       </div>
+      </div>
+
+      <div className="my-3 flex justify-center">
+       <p className="border-2 border-dashed border-[#a18d7b] px-4 py-1.5 text-center text-[14px] text-[#51483f]">Sau 2 tuần tóc con mọc trở lại</p>
+      </div>
+
+      {/* Result 3 */}
+      <div className="grid grid-cols-2 gap-3">
+       <div className="relative aspect-square overflow-hidden shadow-sm">
+        <Image src="/images/hair-before-3.jpg" alt="Tóc trước khi sử dụng" fill sizes="50vw" className="object-cover" />
+       </div>
+
+       <div className="relative aspect-square overflow-hidden shadow-sm">
+        <Image src="/images/hair-after-3.jpg" alt="Tóc sau khi sử dụng" fill sizes="50vw" className="object-cover" />
+       </div>
+      </div>
+
+      <div className="mt-3 flex justify-center">
+       <p className="border-2 border-dashed border-[#a18d7b] px-4 py-1.5 text-center text-[14px] text-[#51483f]">Sau 1 liệu trình, hói đã biến mất</p>
+      </div>
+     </div>
+    </section>
     {/* ORDER FORM POPUP */}
 
     {showOrderPopup && (

@@ -8,7 +8,7 @@ export interface ProductReview {
  rating: number;
  content: string;
  date?: string;
- image?: string;
+ image?: string[];
 }
 
 export interface ProductDetail {
@@ -176,7 +176,7 @@ export const productData: ProductDetail[] = [
 
   shippingText: "Hỗ trợ giao hàng toàn quốc",
 
-  warrantyText: "Hỗ trợ đổi trả theo chính sách cửa hàng",
+  warrantyText: "Hỗ trợ đổi trả trong vòng 7 ngày",
 
   reviews: [
    {
@@ -203,7 +203,7 @@ export const productData: ProductDetail[] = [
   productId: "6afaccc10106508fc7b0d3df",
   storeId: "6ac893cea0eb14f70dafb234",
 
-  name: "Xà phòng thảo dược tân cương 120g",
+  name: "Xà Bông Gội Đầu Chiết Xuất Từ Lá Trắc Bách Diệp Usman - Giảm Gàu + Ngăn Rụng Tóc. Bí Quyết Để Có Mái Tóc Dày Đẹp Của Người Tân Cương ",
   slug: "xa-phong-thao-duoc-tan-cuong-120g",
 
   category: "Chăm sóc tóc",
@@ -297,8 +297,62 @@ export const productData: ProductDetail[] = [
 
   shippingText: "Hỗ trợ giao hàng toàn quốc",
 
-  warrantyText: "Hỗ trợ đổi trả theo chính sách cửa hàng",
+  warrantyText: "Hỗ trợ đổi trả trong vòng 7 ngày",
 
-  reviews: [],
+  reviews: [
+   {
+    name: "Đinh Nhật Hạ",
+    avatar: "/reviews/avatar/jpeg (1).webp",
+    rating: 5,
+    content:
+     "Mình tập gym nên hôm nào về cũng gội đầu , gội liên tục da đầu khô , gàu rụng nhiều lắm , xong thấy cái xà phòng này hay hay nên mua về dùng thử. Gội 3 tuần, đỡ rụng , đỡ gàu nhiều luôn. Đặc biệt là tóc mọc đều chỗ hói nhẹ trước trán. Đáng tiền!",
+    date: "",
+    image: ["/reviews/productimage/avif (3).webp", "/reviews/productimage/avif (4).webp"],
+   },
+   {
+    name: "Ngọc Hà",
+    avatar: "/reviews/avatar/jpeg.png",
+    rating: 5,
+    content:
+     "Mình bị mất ngủ nên dạo rụng tóc ngày càng nhiều,  dùng thử nhiều loại dầu gội nhưng không hiệu quả. Được bạn giới thiệu xà phòng gội này , mình kiên trì dùng 2 tuần thì thấy tóc giảm rụng rõ rệt, da đầu không còn ngứa, tóc con bắt đầu mọc lại. Rất mừng vì tìm được sản phẩm thiên nhiên lành tính, không hoá chất.",
+    date: "",
+    image: ["/reviews/productimage/webp.webp", "/reviews/productimage/avif (1).webp", "/reviews/productimage/avif (1).webp"],
+   },
+   {
+    name: "Hà Văn Trường",
+    avatar: "/reviews/avatar/jpeg.jpg",
+    rating: 5,
+    content:
+     "Tôi dùng để gội đầu và cả rửa mặt luôn. Mát, dịu da. Tóc đỡ rụng, ít gàu và đang mọc lại khá nhiều. Tôi đã đặt hàng từ tết , giờ quay lại đặt thêm 3 bánh để ở 3 phòng , cả nhà đều dùng được.",
+    date: "",
+    image: ["/reviews/productimage/jpeg (2).webp", "/reviews/productimage/webp (1).webp.png"],
+   },
+   {
+    name: "Lương Tiến Định",
+    avatar: "/reviews/avatar/jpeg.webp",
+    rating: 5,
+    content:
+     "Tóc mình trước khô và rụng nhiều. Sau khi dùng thấy cải thiện rõ, tóc đen bóng hơn, chạm vào cảm giác chắc khoẻ. Mình sẽ mua thêm để dùng lâu dài",
+    date: "",
+    image: ["/reviews/productimage/jpeg.webp", "/reviews/productimage/jpeg (1).webp"],
+   },
+   {
+    name: "Hoàng Thị Mỹ",
+    avatar: "/reviews/avatar/avif.webp",
+    rating: 5,
+    content: "Xài thử vì tò mò mà thành nghiện. Gội sạch, thơm dịu, tóc lâu bết. Nhất định sẽ mua lại!",
+    date: "",
+    image: ["/reviews/productimage/avif.avif", "/reviews/productimage/avif (1).avif", "/reviews/productimage/avif (2).webp"],
+   },
+   {
+    name: "Hà Sao Mai",
+    avatar: "/reviews/avatar/jpeg (1).jpg",
+    rating: 5,
+    content:
+     "Tôi thích sản phẩm không hương liệu như thế này. Gội sạch mà không bị khô tóc. Tóc con mọc ra nhiều, chưa vào nếp nhìn nhìn cứ lởm chởm buồn cười cực kk",
+    date: "",
+    image: ["/reviews/productimage/png.webp", "/reviews/productimage/avif (2).avif"],
+   },
+  ],
  },
 ];
