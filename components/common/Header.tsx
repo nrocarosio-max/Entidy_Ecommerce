@@ -30,7 +30,7 @@ const Header = () => {
  ];
 
  return (
-  <header className="fixed top-0 left-0 z-[99999] w-full bg-white text-[#303234] text-lg">
+  <header className="top-0 left-0 z-[99999] w-full bg-white text-[#303234] text-lg">
    <Search isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
 
    <div className="relative container mx-0 flex h-[68px] w-full items-center justify-between bg-white sm:px-0">
