@@ -15,7 +15,7 @@ const DefaultLayout = ({ children }: PropsWithChildren) => {
     <meta name="description" content="Làm đẹp – Chăm sóc – Phong cách sống"></meta>
    </Head>
    <Header />
-   <main className="w-full min-h-screen mt-[68px]">{children}</main>
+   <main className="w-full min-h-screen mt-[2px]">{children}</main>
    <Footer />
   </>
  );
