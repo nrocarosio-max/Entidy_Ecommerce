@@ -706,50 +706,44 @@ export default function ProductDetailPage() {
      </div>
     </section>
 
-    <section className="w-full bg-[#f8faf6] px-3 py-6">
+    {/* <section className="w-full bg-[#f8faf6] px-3 py-6">
      <div className="mx-auto max-w-[420px] border border-[#dce8d8] bg-white p-3 sm:p-5">
       <h2 className="mb-5 text-center text-[17px] font-extrabold uppercase leading-snug tracking-tight text-[#35452b] sm:text-[19px]">
        Hiệu quả sử dụng nhìn thấy rõ rệt
       </h2>
 
       <div className="grid grid-cols-2 gap-2.5">
-       {/* Before 1 */}
        <div className="relative aspect-[1.15/1] overflow-hidden bg-[#f0f0ed]">
         <Image src="/images/before-1.jpg" alt="Trước khi sử dụng" fill sizes="50vw" className="object-cover" />
         <span className="absolute bottom-0 left-0 bg-[#ef4444] px-2 py-1 text-xs font-bold text-white">TRƯỚC</span>
        </div>
 
-       {/* After 1 */}
        <div className="relative aspect-[1.15/1] overflow-hidden bg-[#f0f0ed]">
         <Image src="/images/after-1.jpg" alt="Sau khi sử dụng" fill sizes="50vw" className="object-cover" />
         <span className="absolute bottom-0 left-0 bg-[#10b981] px-2 py-1 text-xs font-bold text-white">SAU</span>
        </div>
 
-       {/* Before 2 */}
        <div className="relative aspect-[1.15/1] overflow-hidden bg-[#f0f0ed]">
         <Image src="/images/before-2.jpg" alt="Trước khi sử dụng" fill sizes="50vw" className="object-cover" />
         <span className="absolute bottom-0 left-0 bg-[#ef4444] px-2 py-1 text-xs font-bold text-white">TRƯỚC</span>
        </div>
 
-       {/* After 2 */}
        <div className="relative aspect-[1.15/1] overflow-hidden bg-[#f0f0ed]">
         <Image src="/images/after-2.jpg" alt="Sau khi sử dụng" fill sizes="50vw" className="object-cover" />
         <span className="absolute bottom-0 left-0 bg-[#10b981] px-2 py-1 text-xs font-bold text-white">SAU</span>
        </div>
       </div>
      </div>
-    </section>
+    </section> */}
 
-    <section className="w-full bg-[#f5f4f3] px-3 py-6">
+    {/* <section className="w-full bg-[#f5f4f3] px-3 py-6">
      <div className="mx-auto max-w-[420px]">
-      {/* Title */}
       <h2 className="mb-6 text-center text-[22px] font-extrabold italic uppercase leading-tight text-[#d71920] sm:text-[25px]">
        Hiệu quả vượt trội của
        <br />
        xà phòng mọc tóc
       </h2>
 
-      {/* Result 1 */}
       <div className="grid grid-cols-2 gap-3">
        <div className="relative aspect-square overflow-hidden shadow-sm">
         <Image src="/images/hair-before-1.jpg" alt="Tóc trước khi sử dụng" fill sizes="50vw" className="object-cover" />
@@ -764,7 +758,6 @@ export default function ProductDetailPage() {
        <p className="border-2 border-dashed border-[#a18d7b] px-4 py-1.5 text-center text-[14px] text-[#51483f]">Sau 1 tuần tóc ngưng gãy rụng</p>
       </div>
 
-      {/* Result 2 */}
       <div className="grid grid-cols-2 gap-3">
        <div className="relative aspect-square overflow-hidden shadow-sm">
         <Image src="/images/hair-before-2.jpg" alt="Tóc trước khi sử dụng" fill sizes="50vw" className="object-cover" />
@@ -779,7 +772,6 @@ export default function ProductDetailPage() {
        <p className="border-2 border-dashed border-[#a18d7b] px-4 py-1.5 text-center text-[14px] text-[#51483f]">Sau 2 tuần tóc con mọc trở lại</p>
       </div>
 
-      {/* Result 3 */}
       <div className="grid grid-cols-2 gap-3">
        <div className="relative aspect-square overflow-hidden shadow-sm">
         <Image src="/images/hair-before-3.jpg" alt="Tóc trước khi sử dụng" fill sizes="50vw" className="object-cover" />
@@ -794,7 +786,7 @@ export default function ProductDetailPage() {
        <p className="border-2 border-dashed border-[#a18d7b] px-4 py-1.5 text-center text-[14px] text-[#51483f]">Sau 1 liệu trình, hói đã biến mất</p>
       </div>
      </div>
-    </section>
+    </section> */}
 
     <section>
      <img className="w-full" src="/reviews/pn556g.webp" alt=""></img>
