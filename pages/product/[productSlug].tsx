@@ -953,9 +953,9 @@ export default function ProductDetailPage() {
 
           <div className="space-y-2">
            {[
-            { quantity: 1, price: 89000, label: "1 bánh phòng mọc tóc", priceText: "50.000đ" },
-            { quantity: 2, price: 149000, label: "2 bánh xà phòng mọc tóc", priceText: "69.000đ" },
-            { quantity: 3, price: 199000, label: "3 bánh xà phòng mọc tóc", priceText: "99.000đ" },
+            { quantity: 1, price: 89000, label: "1 bánh phòng mọc tóc", priceText: product.price },
+            { quantity: 2, price: 149000, label: "2 bánh xà phòng mọc tóc", priceText: product.price * 2 - 29000 },
+            { quantity: 3, price: 199000, label: "3 bánh xà phòng mọc tóc", priceText: product.price * 2 - 68000 },
            ].map((option) => (
             <button
              key={option.quantity}
