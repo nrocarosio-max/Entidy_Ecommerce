@@ -92,7 +92,7 @@ export default function ProductDetailPage() {
  const [isFavorite, setIsFavorite] = useState(false);
  const [searchQuery, setSearchQuery] = useState("");
  const [showMobileMenu, setShowMobileMenu] = useState(false);
- const [totalPrice, setTotalPrice] = useState(89000);
+ const [totalPrice, setTotalPrice] = useState(99000);
  useEffect(() => {
   document.body.style.overflow = showOrderPopup || showSuccessPopup ? "hidden" : "";
 
@@ -949,8 +949,8 @@ export default function ProductDetailPage() {
 
           <div className="space-y-2">
            {[
-            { quantity: 1, price: 89000, label: "1 bánh phòng mọc tóc", priceText: 89000 },
-            { quantity: 2, price: 149000, label: "2 bánh xà phòng mọc tóc", priceText: 149000 },
+            { quantity: 1, price: 99000, label: "1 bánh phòng mọc tóc", priceText: 99000 },
+            { quantity: 2, price: 169000, label: "2 bánh xà phòng mọc tóc", priceText: 169000 },
             { quantity: 3, price: 199000, label: "3 bánh xà phòng mọc tóc", priceText: 199000 },
            ].map((option) => (
             <button

@@ -13,11 +13,7 @@ import { Product } from "~/models/Product";
 import { Customer } from "~/models/Customer";
 import { Store } from "~/models/Store";
 const AFFILIATE_COOKIE_NAME = "affiliate_attribution";
-const HAIR_SOAP_COMBO_PRICES: Record<number, number> = {
- 1: 89000,
- 2: 149000,
- 3: 199000,
-};
+
 function getCookieValue(cookieHeader: string | undefined, name: string): string | null {
  if (!cookieHeader) return null;
 
@@ -334,8 +330,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     if (isHairSoap) {
      const comboPrices: Record<number, number> = {
-      1: 89000,
-      2: 149000,
+      1: 99000,
+      2: 159000,
       3: 199000,
      };
 
